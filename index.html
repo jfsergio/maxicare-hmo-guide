@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100f0f">
+  <meta name="description" content="Compare 2026 Maxicare Platinum Plus premiums for two adults and check what changes when moving from a group HMO.">
+  <title>Maxicare HMO cost guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #100f0f;
+      --panel: #1c1b1a;
+      --surface: #282726;
+      --line: #403e3c;
+      --text: #cecdc3;
+      --bright: #fffcf0;
+      --muted: #aaa89f;
+      --mint: #80caab;
+      --amber: #ecb94e;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+    a { color: var(--mint); text-underline-offset: .22em; }
+    a:hover { color: var(--bright); }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+    .wrap { max-width: 1040px; margin: auto; padding-inline: clamp(1.15rem, 5vw, 3rem); }
+    .skip { position: absolute; left: 1rem; top: 1rem; transform: translateY(-200%); padding: .5rem; background: var(--panel); }
+    .skip:focus { transform: translateY(0); }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .wrap { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1.2rem; padding-block: 1rem; flex-wrap: wrap; }
+    .site-header strong, th, label, legend { color: var(--bright); }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .88rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    main { padding-bottom: 4rem; }
+    .hero { padding-block: clamp(2.6rem, 7vw, 5rem) 2rem; }
+    .year { color: var(--mint); margin: 0 0 .55rem; font-weight: 650; letter-spacing: .03em; }
+    h1, h2 { color: var(--bright); font-family: Georgia, serif; font-weight: 500; line-height: 1.12; }
+    h1 { margin: 0; font-size: clamp(2.85rem, 8vw, 5.9rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 .7rem; letter-spacing: -.03em; }
+    h3 { color: var(--bright); font-size: 1rem; margin: 0 0 .4rem; }
+    p { margin: 0 0 .8rem; }
+    .hero .intro { max-width: 61ch; margin: 1.05rem 0 0; font-size: clamp(1.02rem, 2vw, 1.18rem); }
+    .section { margin-top: clamp(2.7rem, 7vw, 4.7rem); scroll-margin-top: 1rem; }
+    .calculator { border: 1px solid var(--line); border-top: 2px solid var(--mint); border-radius: 1rem; background: var(--panel); padding: clamp(1rem, 4vw, 2rem); scroll-margin-top: 1rem; }
+    .controls, .totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .controls { margin: 1.2rem 0 1rem; }
+    .controls[hidden] { display: none; }
+
+    label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: .35rem; }
+    select { width: 100%; min-height: 44px; padding: .6rem .75rem; border: 1px solid #66635f; border-radius: .45rem; color: var(--bright); background: var(--bg); font: inherit; }
+    .quote { border: 1px solid var(--line); border-radius: .6rem; background: var(--surface); padding: 1rem; }
+    .quote h3 { font-size: .88rem; font-weight: 600; }
+    .total { font-size: clamp(1.65rem, 5vw, 2.45rem); line-height: 1.22; font-weight: 650; color: var(--bright); display: block; margin-block: .3rem; letter-spacing: -.045em; }
+    .quote:first-child .total { color: var(--mint); }
+    .detail, .fine, .table-note { color: var(--muted); font-size: .875rem; }
+    .detail { margin: 0; }
+    .fine { margin: .85rem 0 0; }
+    .rates { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: .95rem; }
+    caption { text-align: left; font-size: .875rem; color: var(--muted); margin-bottom: .45rem; }
+    th, td { padding: .65rem .5rem; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+    thead th { background: var(--panel); font-size: .85rem; vertical-align: bottom; }
+    th:first-child, td:first-child { text-align: left; padding-left: .65rem; }
+    td:last-child, th:last-child { padding-right: .65rem; }
+    tbody tr[data-selected] { background: var(--panel); }
+    tbody tr[data-selected] th { color: var(--mint); }
+    .checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.05rem; }
+    .check { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .6rem; }
+    .check p { margin: 0; }
+    .action { margin-top: 1rem; border-left: 3px solid var(--amber); background: var(--panel); padding: 1rem 1.2rem; }
+    .action p:last-child, footer p:last-child { margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap { padding-block: 1.7rem 2.2rem; }
+    footer ul { padding-left: 1.2rem; margin: .3rem 0 0; }
+    @media (max-width: 560px) {
+      .checks { grid-template-columns: 1fr; }
+      .totals { grid-template-columns: 1fr; gap: .65rem; }
+      th, td { font-size: .92rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <strong>Maxicare HMO cost guide</strong>
+      <nav aria-label="On this page">
+        <a href="#calculator">Calculator</a>
+        <a href="#rates">Rate table</a>
+        <a href="#coverage">Coverage</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <p class="year">2026 published rates</p>
+      <h1>Budgeting for a new HMO</h1>
+      <p class="intro">MyMaxicare Platinum Plus covers inpatient and outpatient care and has a ₱250,000 maximum benefit limit. Use the calculator to compare the annual cost for two adults.</p>
+    </div>
+
+    <section id="calculator" class="calculator" aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Estimate for two adults</h2>
+      <p>Choose each person’s age at enrollment. The starting example uses ages 56–60 for both.</p>
+      <div class="controls" hidden>
+        <div>
+          <label for="first-age">First adult</label>
+          <select id="first-age"></select>
+        </div>
+        <div>
+          <label for="second-age">Second adult</label>
+          <select id="second-age"></select>
+        </div>
+      </div>
+      <div id="totals" class="totals" aria-live="polite" aria-atomic="true">
+        <div class="quote">
+          <h3>One family account</h3>
+          <strong class="total" id="family-total">₱246,616</strong>
+          <p class="detail" id="family-detail">₱123,308 + ₱123,308 per year</p>
+        </div>
+        <div class="quote">
+          <h3>Two individual accounts</h3>
+          <strong class="total" id="individual-total">₱277,486</strong>
+          <p class="detail" id="individual-detail">₱138,743 + ₱138,743 per year</p>
+        </div>
+      </div>
+      <p class="fine">Estimates assume annual payment, the same plan tier for both adults, and no optional riders. Family pricing assumes both adults qualify on the same account, for example as spouses.</p>
+      <noscript><p class="fine">The calculator requires JavaScript. You can look up each adult’s premium in the table below.</p></noscript>
+    </section>
+
+    <section id="rates" class="section" aria-labelledby="rates-title">
+      <h2 id="rates-title">Annual rate table</h2>
+      <p>Use the rate for each person’s age. Add both rates from the same column to get the estimated annual cost.</p>
+      <table class="rates">
+        <caption>2026 Platinum Plus premiums per person, including VAT</caption>
+        <thead><tr><th scope="col">Age</th><th scope="col">Family rate</th><th scope="col">Individual rate</th></tr></thead>
+        <tbody id="rate-rows">
+          <tr><th scope="row">18–20</th><td>₱38,506</td><td>₱47,322</td></tr>
+          <tr><th scope="row">21–25</th><td>₱38,885</td><td>₱47,055</td></tr>
+          <tr><th scope="row">26–30</th><td>₱40,723</td><td>₱48,852</td></tr>
+          <tr><th scope="row">31–35</th><td>₱46,057</td><td>₱58,543</td></tr>
+          <tr><th scope="row">36–40</th><td>₱52,564</td><td>₱73,603</td></tr>
+          <tr><th scope="row">41–45</th><td>₱68,051</td><td>₱93,488</td></tr>
+          <tr><th scope="row">46–50</th><td>₱91,302</td><td>₱111,362</td></tr>
+          <tr><th scope="row">51–55</th><td>₱107,329</td><td>₱125,647</td></tr>
+          <tr><th scope="row">56–60</th><td>₱123,308</td><td>₱138,743</td></tr>
+        </tbody>
+      </table>
+      <p class="fine"><a href="https://investopinoy.com/wp-content/uploads/2026/10/maxicare-mymaxicare-brochure-primer-2026.pdf#page=26">2026 family rate sheet</a> · <a href="https://goplan.maxicare.com.ph/GoPlan/individual/plan-details/MYMAXICARE_INDIVIDUAL_PLATINUM_PLUS">Maxicare individual rates</a></p>
+    </section>
+
+    <section id="coverage" class="section" aria-labelledby="coverage-title">
+      <h2 id="coverage-title">Before group coverage ends</h2>
+      <div class="checks">
+        <div class="check">
+          <h3>Check the age cutoff</h3>
+          <p>The MyMaxicare brochure lists new enrollment through age 60 years and 5 months. Confirm eligibility using each person’s age on the proposed start date.</p>
+        </div>
+        <div class="check">
+          <h3>Check existing conditions</h3>
+          <p>The retail plan can cap pre-existing conditions at ₱20,000 per illness per person in year one. That cap can also apply in year two for conditions Maxicare classifies as serious or chronic.</p>
+        </div>
+        <div class="check">
+          <h3>Compare the benefits</h3>
+          <p>Several Maxicare plans use a ₱250,000 limit. Compare how the limit applies, the hospital network, and any lower limits for specific treatments against the current group plan.</p>
+        </div>
+      </div>
+      <div class="action">
+        <h3>Ask Maxicare about MaxiLink</h3>
+        <p>A public MyMaxicare application lists MaxiLink as a transfer option. Eligibility for dependents who lose coverage while the employee stays on the group plan still needs confirmation.</p>
+        <p>Ask whether both adults qualify, how much each would pay, when coverage could start, and how existing conditions would be covered. Call <a href="tel:+63277987770">(02) 7798 7770</a> or use <a href="https://www.maxicare.com.ph/support/">Maxicare support</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <h3>Plan documents</h3>
+      <ul>
+        <li><a href="https://www.maxicare.com.ph/maxicare-plans/mymaxicare/">MyMaxicare benefits and plan tiers</a></li>
+        <li><a href="https://investopinoy.com/wp-content/uploads/2026/10/maxicare-mymaxicare-brochure-primer-2026.pdf">2026 brochure with eligibility and pre-existing condition limits</a></li>
+        <li><a href="https://www.scribd.com/document/841604304/2025-MyMAXICARE-APPLICATION-FORM">MyMaxicare application listing MaxiLink</a></li>
+        <li><a href="https://www.maxicare.com.ph/maxicare-plans/maxicare-corporate-health-care-plans/">Maxicare corporate plan terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  <script>
+    const rows = Array.from(document.querySelector('#rate-rows').rows);
+    const ageSelects = [document.querySelector('#first-age'), document.querySelector('#second-age')];
+    const format = new Intl.NumberFormat('en-PH', {
+      style: 'currency', currency: 'PHP', maximumFractionDigits: 0
+    });
+    const currency = (amount) => format.format(amount);
+    const readAmount = (cell) => Number(cell.textContent.replace(/[^0-9]/g, ''));
+
+    function updateQuote(kind, rateIndex, first, second) {
+      const firstRate = readAmount(first.cells[rateIndex]);
+      const secondRate = readAmount(second.cells[rateIndex]);
+      document.querySelector('#' + kind + '-total').textContent = currency(firstRate + secondRate);
+      document.querySelector('#' + kind + '-detail').textContent =
+        currency(firstRate) + ' + ' + currency(secondRate) + ' per year';
+    }
+
+    function updateEstimate() {
+      const [first, second] = ageSelects.map((select) => rows[Number(select.value)]);
+      for (const row of rows) row.toggleAttribute('data-selected', row === first || row === second);
+
+      if (first && second) {
+        updateQuote('family', 1, first, second);
+        updateQuote('individual', 2, first, second);
+        return;
+      }
+
+      const eligibleAdult = first || second;
+      document.querySelector('#family-total').textContent = 'Ask for a quote';
+      document.querySelector('#family-detail').textContent =
+        'Standard new enrollment ends at age 60 years and 5 months.';
+      document.querySelector('#individual-total').textContent = eligibleAdult
+        ? currency(readAmount(eligibleAdult.cells[2]))
+        : 'Ask for a quote';
+      document.querySelector('#individual-detail').textContent = eligibleAdult
+        ? 'Annual premium for the eligible adult only.'
+        : 'Both ages exceed the standard new enrollment cutoff.';
+    }
+
+    for (const select of ageSelects) {
+      rows.forEach((row, index) => select.add(new Option(row.cells[0].textContent, String(index))));
+      select.options[rows.length - 1].textContent = '56–60 years and 5 months';
+      select.add(new Option('Over 60 years and 5 months', 'over'));
+      select.value = String(rows.length - 1);
+      select.addEventListener('change', updateEstimate);
+    }
+
+    document.querySelector('.controls').hidden = false;
+    updateEstimate();
+  </script>
+</body>
+</html>
